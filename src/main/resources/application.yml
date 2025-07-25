@@ -9,9 +9,9 @@ spring:
     name: morago-backend
 
   datasource:
-    url: ${DATABASE_URL}
-    username: ${DB_USER}
-    password: ${DB_PASSWORD}
+      url: jdbc:mysql://${MYSQLHOST}:${MYSQLPORT}/${MYSQLDATABASE}?useSSL=false&serverTimezone=UTC
+      username: ${MYSQLUSER}
+      password: ${MYSQLPASSWORD}
 
   jpa:
     hibernate:
@@ -25,11 +25,9 @@ spring:
 
   flyway:
     enabled: false
-    url: ${DATABASE_URL}
-    user: ${DB_USER}
-    password: ${DB_PASSWORD}
-    baselineOnMigrate: true
-    validateMigrationNaming: true
+    url: jdbc:mysql://${MYSQLHOST}:${MYSQLPORT}/${MYSQLDATABASE}
+    user: ${MYSQLUSER}
+    password: ${MYSQLPASSWORD}
 
   servlet:
     multipart:
