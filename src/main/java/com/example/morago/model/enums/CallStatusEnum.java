@@ -6,5 +6,7 @@ public enum CallStatusEnum {
     COMPLETED,
     BUSY,
     REJECTED,
-    TIMEOUT
+
+    //TODO возможно с фронта будет приходить
+    MISSED
 }

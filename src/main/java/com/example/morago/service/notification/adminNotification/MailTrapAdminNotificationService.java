@@ -12,8 +12,9 @@ import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 
+
 @Service
-@Profile("!prod")
+@Profile("dev") // или "prod"
 @RequiredArgsConstructor
 public class MailTrapAdminNotificationService implements AdminNotificationService {
 

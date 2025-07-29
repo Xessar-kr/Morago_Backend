@@ -18,9 +18,9 @@ public class UserGetRequest extends PageRequest {
     @Parameter(description = "Firstname | Lastname | phone | email", example = "sve")
     private String keyword;
 
-    @Parameter(description = "Is debtor", example = "false")
+    @Schema(description = "Is debtor", example = "false")
     private Boolean isDebtor;
 
-    @Parameter(description = "Has deposit", example = "true")
+    @Schema(description = "Has deposit", example = "true")
     private Boolean hasDeposit;
 }

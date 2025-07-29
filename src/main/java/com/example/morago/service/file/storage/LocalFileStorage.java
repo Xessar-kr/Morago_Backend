@@ -14,7 +14,8 @@ import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 
 @Component
-@Profile("!s3")
+@Primary
+@Profile("local")
 public class LocalFileStorage implements FileStorage {
     private final Path uploadDir;
 
