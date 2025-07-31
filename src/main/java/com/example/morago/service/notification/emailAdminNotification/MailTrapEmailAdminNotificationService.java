@@ -1,4 +1,4 @@
-package com.example.morago.service.notification.adminNotification;
+package com.example.morago.service.notification.emailAdminNotification;
 
 import com.example.morago.model.entity.base.User;
 import lombok.RequiredArgsConstructor;
@@ -15,9 +15,9 @@ import java.math.BigDecimal;
 @Service
 @Profile("!prod")
 @RequiredArgsConstructor
-public class MailTrapAdminNotificationService implements AdminNotificationService {
+public class MailTrapEmailAdminNotificationService implements EmailAdminNotificationService {
 
-    private static final Logger log = LoggerFactory.getLogger(MailTrapAdminNotificationService.class);
+    private static final Logger log = LoggerFactory.getLogger(MailTrapEmailAdminNotificationService.class);
     private final JavaMailSender mailSender;
 
     @Value("${admin.email}")  // email Админа.

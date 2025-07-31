@@ -11,7 +11,7 @@ import com.example.morago.model.entity.base.User;
 import com.example.morago.model.enums.RoleEnum;
 import com.example.morago.repository.RoleRepository;
 import com.example.morago.repository.UserRepository;
-import com.example.morago.service.notification.adminNotification.AdminNotificationService;
+import com.example.morago.service.notification.emailAdminNotification.EmailAdminNotificationService;
 import com.example.morago.util.exception.HandledException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -33,7 +33,7 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder;
     private final AuthenticationManager authenticationManager;
     private final UserService userService;
-    private final AdminNotificationService adminNotificationService;
+    private final EmailAdminNotificationService emailAdminNotificationService;
 
     public AuthResponse register(UserCreateRequest req) {
         userService.checkIsExistByPhone(req.getPhone());
@@ -47,7 +47,7 @@ public class AuthService {
 
         User user = createUser(req, role);
         userRepository.save(user);
-        adminNotificationService.notifyRegistration(user);
+        emailAdminNotificationService.notifyRegistration(user);
         return auth(req.getPhone(), req.getPassword());
     }
 

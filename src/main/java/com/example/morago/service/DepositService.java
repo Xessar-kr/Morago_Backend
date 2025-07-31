@@ -1,8 +1,8 @@
 package com.example.morago.service;
 
-import com.example.morago.model.dto.response.transactions.TransactionGetHistoryResponse;
-import com.example.morago.model.dto.requests.transactions.deposit.DepositApproveRequest;
 import com.example.morago.model.dto.requests.transactions.TransactionCreateRequest;
+import com.example.morago.model.dto.requests.transactions.deposit.DepositApproveRequest;
+import com.example.morago.model.dto.response.transactions.TransactionGetHistoryResponse;
 import com.example.morago.model.entity.Deposit;
 import com.example.morago.model.entity.base.User;
 import com.example.morago.model.enums.PaymentStatusEnum;
@@ -10,6 +10,7 @@ import com.example.morago.repository.DepositRepository;
 import com.example.morago.repository.UserRepository;
 import com.example.morago.service.notification.NotificationService;
 import com.example.morago.service.notification.dto.NotificationDto;
+import com.example.morago.service.notification.emailAdminNotification.EmailAdminNotificationService;
 import com.example.morago.util.exception.HandledException;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
@@ -25,6 +26,7 @@ public class DepositService {
     private final UserRepository userRepository;
     private final UserService userService;
     private final NotificationService notificationService;
+    private final EmailAdminNotificationService emailAdminNotificationService;
 
     public Deposit getLastDepositByUser(Long userId) {
         return repository.findFirstByUserIdAndStatusOrderByCreatedAtDesc(
@@ -82,6 +84,8 @@ public class DepositService {
             String.format("New Deposit [%s]", user.getNameWithSurname()),
             String.format("Sum: %d, user id: %d", deposit.getWon().intValue(), user.getId())
         );
+
+        emailAdminNotificationService.notifyDeposit(user, deposit.getWon());
 
         notificationService.createAndSendNotificationToAdmins(dto);
 

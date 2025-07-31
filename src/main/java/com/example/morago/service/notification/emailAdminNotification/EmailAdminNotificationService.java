@@ -1,10 +1,10 @@
-package com.example.morago.service.notification.adminNotification;
+package com.example.morago.service.notification.emailAdminNotification;
 
 import com.example.morago.model.entity.base.User;
 
 import java.math.BigDecimal;
 
-public interface AdminNotificationService {
+public interface EmailAdminNotificationService {
     // Уведомление о новом пользователе
     void notifyRegistration(User user);
     // Уведомление о пополнение счета
