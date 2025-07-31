@@ -43,6 +43,7 @@ public class UserProfileController {
         return ResponseEntity.ok(translatorService.searchTranslatorsByTheme(themeId, request));
     }
 
+    //TODO
     @GetMapping("/translators/{translatorId}")
     @Operation(description = "Get translator info by Id")
     public void getTranslator(@PathVariable Long translatorId) {

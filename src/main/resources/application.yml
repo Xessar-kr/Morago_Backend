@@ -45,6 +45,15 @@ spring:
           starttls:
             enable: true
 
+logging:
+  level:
+    root: WARN
+    org.hibernate: WARN
+    org.springframework: WARN
+    com.example.morago.service: INFO
+  file:
+    name: logs/app.log
+
 admin:
   email: ${ADMIN_EMAIL}
 

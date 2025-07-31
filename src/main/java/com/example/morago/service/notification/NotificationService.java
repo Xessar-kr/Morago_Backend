@@ -26,26 +26,34 @@ public class NotificationService {
     private final SimpMessagingTemplate messagingTemplate;
 
     public void createAndSendNotificationToAdmins(NotificationDto dto) {
-        List<Admin> admins = adminRepository.findAll();
+        try {
+            List<Admin> admins = adminRepository.findAll();
 
-        List<Notification> savedNotifications = new ArrayList<>();
-        for (Admin admin : admins) {
-            Notification notification = createNotification(dto);
-            notification.setUser(admin);
-            savedNotifications.add(notification);
+            List<Notification> savedNotifications = new ArrayList<>();
+            for (Admin admin : admins) {
+                Notification notification = createNotification(dto);
+                notification.setUser(admin);
+                savedNotifications.add(notification);
 
-            sendNotification(notification);
+                sendNotification(notification);
+            }
+
+            repository.saveAll(savedNotifications);
+        } catch (Exception e) {
+            log.error(e.getMessage());
         }
-
-        repository.saveAll(savedNotifications);
     }
 
     public void createAndSendNotificationToUser(NotificationDto dto, User user) {
-        Notification notification = createNotification(dto);
-        notification.setUser(user);
-        sendNotification(notification);
+        try {
+            Notification notification = createNotification(dto);
+            notification.setUser(user);
+            sendNotification(notification);
 
-        repository.save(notification);
+            repository.save(notification);
+        } catch (Exception e) {
+            log.error(e.getMessage());
+        }
     }
 
     public Page<Notification> getAllUserNotifications(Long userId, Pageable pageable) {
