@@ -46,8 +46,6 @@ public class DepositService {
             .orElseThrow(() -> new HandledException("Deposit not found, id: " + id));
         User user = deposit.getUser();
 
-        validateBankDetails(user, req);
-
         deposit.setWon(req.sum());
         deposit.setCoin(req.sum());
         deposit.setStatus(PaymentStatusEnum.COMPLETED);
@@ -90,15 +88,5 @@ public class DepositService {
         notificationService.createAndSendNotificationToAdmins(dto);
 
         return deposit;
-    }
-
-    private void validateBankDetails(User user, DepositApproveRequest req) {
-        if (!user.getNameWithSurname().equals(req.fullName())) {
-            throw new HandledException("Name does not match the deposit owner");
-        }
-
-        if (!user.getPhone().equals(req.phone())) {
-            throw new HandledException("Phone does not match the deposit owner");
-        }
     }
 }
