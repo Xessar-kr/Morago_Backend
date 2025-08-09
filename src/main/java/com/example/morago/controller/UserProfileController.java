@@ -4,8 +4,10 @@ import com.example.morago.model.dto.requests.PageRequest;
 import com.example.morago.model.dto.requests.transactions.TransactionCreateRequest;
 import com.example.morago.model.dto.requests.user.UserProfileUpdateRequest;
 import com.example.morago.model.dto.response.translator.TranslatorGetByThemesResponse;
+import com.example.morago.model.dto.response.translator.TranslatorGetResponse;
 import com.example.morago.model.dto.response.user.UserGetResponse;
 import com.example.morago.model.entity.Deposit;
+import com.example.morago.model.entity.Translator;
 import com.example.morago.service.DepositService;
 import com.example.morago.service.TranslatorService;
 import com.example.morago.service.UserProfileService;
@@ -43,10 +45,11 @@ public class UserProfileController {
         return ResponseEntity.ok(translatorService.searchTranslatorsByTheme(themeId, request));
     }
 
-    //TODO
     @GetMapping("/translators/{translatorId}")
     @Operation(description = "Get translator info by Id")
-    public void getTranslator(@PathVariable Long translatorId) {
+    public ResponseEntity<TranslatorGetResponse> getTranslator(@PathVariable Long translatorId) {
+        Translator translator = translatorService.findById(translatorId);
+        return ResponseEntity.ok(TranslatorGetResponse.mapToDto(translator));
     }
 
     @PostMapping("/deposit")
